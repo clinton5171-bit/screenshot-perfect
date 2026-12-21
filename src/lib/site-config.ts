@@ -58,7 +58,7 @@ export const siteConfig: SiteConfig = {
     messages: ["Free nationwide delivery", "Complimentary perfume with every watch"],
   },
   contact: {
-    whatsappNumber: "",
+    whatsappNumber: "2348160907566",
     whatsappMessage: "Hello Reylics, I would like to ask about your watches.",
     phone: "",
     email: "",
