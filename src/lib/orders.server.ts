@@ -87,7 +87,7 @@ export async function createOrderRecord(input: CreateOrderInput): Promise<Create
         city: customer.city,
         address: customer.address,
         delivery_notes: customer.notes === "" ? null : customer.notes,
-        items: items as unknown as Json,
+        items: items as unknown as Exclude<Json, null>,
         subtotal: priced.subtotal,
         delivery_fee: priced.deliveryFee,
         total: priced.total,
