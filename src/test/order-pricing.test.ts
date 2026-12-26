@@ -2,9 +2,26 @@ import { describe, expect, it } from "vitest";
 
 import { getProductById, isOnSale } from "@/lib/catalog";
 import { priceCart } from "@/lib/order-pricing";
-import { isValidNigerianPhone, normalizePhone } from "@/lib/order-schema";
+import { createOrderSchema, isValidNigerianPhone, normalizePhone } from "@/lib/order-schema";
 
 const POEDAGAR = "poedagar-mens-date-chronograph";
+
+describe("cash-on-delivery checkout", () => {
+  const order = {
+    customer: { fullName: "Test Customer", phone: "08031234567", email: "test@example.com", state: "Lagos", city: "Ikeja", address: "12 Example Street", notes: "" },
+    paymentMethod: "cash_on_delivery",
+    items: [{ productId: POEDAGAR, quantity: 1 }],
+  };
+  it("accepts delivery details and cash on delivery", () => {
+    expect(createOrderSchema.safeParse(order).success).toBe(true);
+  });
+  it("does not allow checkout with an empty bag", () => {
+    expect(createOrderSchema.safeParse({ ...order, items: [] }).success).toBe(false);
+  });
+  it("rejects online payment until supported", () => {
+    expect(createOrderSchema.safeParse({ ...order, paymentMethod: "online" }).success).toBe(false);
+  });
+});
 
 describe("Poedagar promotional price", () => {
   it("sells at ₦40,500, down from ₦47,500", () => {
