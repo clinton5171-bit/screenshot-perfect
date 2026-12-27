@@ -1,3 +1,4 @@
 # Current tasks
-- [x] Verify checkout from the bag, cash-on-delivery order saving, and confirmation.
-- [x] Explain why browser and server connection settings both appear.
+- [ ] Prepare the standalone Next.js App Router store with Prisma and PostgreSQL, preserving the existing design.
+- [ ] Verify the standalone source, checkout, tracking, contact storage, and packaging.
+- [ ] Deliver the downloadable archive and external setup instructions without changing the Lovable app.
