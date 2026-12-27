@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Developer conventions
+- For standalone Next.js deliveries, use App Router, React, strict TypeScript, Tailwind and shadcn/ui, Node.js, PostgreSQL with Prisma and its pg adapter where version-appropriate; Prisma owns migrations only in that standalone project. Preserve this Lovable project's supported TanStack Start and Cloud migration setup so preview and publishing remain supported.
+- Prefer Server Components and server-side fetching in Next.js; isolate business logic, validate client and server inputs with shared Zod schemas, use React Hook Form with resolvers, enforce authorization server-side, reuse database clients, and store timestamps in UTC to keep data handling safe and consistent.
+- Reuse existing components, aliases and dependencies; add Query, Table, Zustand, Axios, Redis, Express, Auth.js or other optional packages only when needed, and preserve the store's existing visual identity to avoid needless restructuring. Use npm for the standalone delivery; this Lovable workspace uses bun as required by its tooling.
